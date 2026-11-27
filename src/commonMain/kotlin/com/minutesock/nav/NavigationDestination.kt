@@ -17,8 +17,8 @@ data class NavigationEntry<D : NavigationDestination>(
     val args: NavArg = destination.defaultArgs,
 ) {
     init {
-        require(args.javaClass == destination.defaultArgs.javaClass) {
-            "Arguments for ${destination.route} must be ${destination.defaultArgs.javaClass.simpleName}, got ${args.javaClass.simpleName}"
+        require(args::class == destination.defaultArgs::class) {
+            "Arguments for ${destination.route} must be ${destination.defaultArgs::class.simpleName}, got ${args::class.simpleName}"
         }
     }
 }

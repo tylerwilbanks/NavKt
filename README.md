@@ -1,6 +1,8 @@
 # KotlinNav
 
-Engine-independent Kotlin/JVM navigation shared by personal client projects.
+Engine-independent Kotlin Multiplatform navigation shared by personal client
+projects. **JVM is the only configured target for now.** Shared logic and tests
+live in common source sets so additional targets can be added later.
 Requires JDK 17; builds with Kotlin 2.4.21 and Gradle 9.1.0. No Godot dependencies.
 
 ## Publish and consume
@@ -9,20 +11,54 @@ Requires JDK 17; builds with Kotlin 2.4.21 and Gradle 9.1.0. No Godot dependenci
 ./gradlew check publishToMavenLocal
 ```
 
-This publishes `com.minutesock:kotlin-nav:0.3.0` and its sources to Maven Local
+This publishes `com.minutesock:kotlin-nav:0.4.0` and its sources to Maven Local
 (normally `~/.m2/repository`). Publication runs checks before installing artifacts.
 In the consumer's repository configuration, add:
 
 ```kotlin
-mavenLocal { content { includeModule("com.minutesock", "kotlin-nav") } }
+mavenLocal {
+    content {
+        includeModule("com.minutesock", "kotlin-nav")
+        includeModule("com.minutesock", "kotlin-nav-jvm")
+    }
+}
 mavenCentral()
 ```
 
 A consumer navigation module uses `java-library` and exports the artifact:
 
 ```kotlin
-dependencies { api("com.minutesock:kotlin-nav:0.3.0") }
+dependencies { api("com.minutesock:kotlin-nav:0.4.0") }
 ```
+
+The same root coordinate works in a regular Kotlin/JVM project such as
+GodotJvmTemplate: Gradle selects the JVM variant automatically. The Godot project
+stays JVM-only and does not apply the Multiplatform plugin. A Multiplatform
+consumer can use the same coordinate in `commonMain.dependencies`. Only JVM
+consumers can build against the currently published target set; add other targets
+to KotlinNav before consuming it for those platforms.
+
+KMP publishes a root metadata artifact (`kotlin-nav`) and the JVM artifact
+(`kotlin-nav-jvm`), both with sources. `publishToMavenLocal` publishes all of them;
+publishing only the root leaves the JVM dependency unavailable. Repository filters
+must allow both artifacts, as shown above. Maven-only JVM consumers without
+Gradle variant selection can depend explicitly on `kotlin-nav-jvm`.
+
+## Source sets and validation
+
+- `src/commonMain/kotlin`: portable navigation logic and class-based argument validation.
+- `src/commonTest/kotlin`: shared behavioral tests; coroutine tests use `runTest`.
+- `src/jvmTest/kotlin`: JVM-specific multithreaded concurrency coverage.
+
+```sh
+./gradlew check       # All configured target tests (currently JVM).
+./gradlew jvmTest     # Shared tests plus the JVM-specific concurrency test.
+```
+
+Publication depends on `check`. CI runs these configured-target checks on JDK 17.
+No non-JVM execution is claimed until another target is configured and tested.
+Adding a future target uses the existing common code; keep its dependencies
+multiplatform-compatible and add target-specific tests or code only as needed.
 
 Publish on each development machine before building consumers. Maven Local is
 per machine; cloning a consumer does not install this library. Bump this repo's
@@ -110,3 +146,11 @@ The back stack now stores `NavigationEntry` values. Read `state.destination` and
 `state.args`, or `state.entry`; update code that previously treated stack entries
 as destinations directly. Payloads precede mode/transition parameters, so prefer
 named `mode = ...` and `transition = ...` when omitting the default arguments.
+
+## Migrating to 0.4.0
+
+This release changes publication from a single JVM artifact to KMP root and JVM
+publications. Keep the root dependency `com.minutesock:kotlin-nav:0.4.0`, allow
+`kotlin-nav-jvm` through repository filters, and publish both artifacts using
+`publishToMavenLocal`. Public navigation behavior is unchanged. Argument checks
+now use portable `KClass` equality rather than JVM `javaClass` access.
