@@ -134,23 +134,3 @@ for rendering, dependency injection, and cancellation.
 Tests cover defaults, per-call arguments, validation, stack operations, concurrency,
 transitions, arbitrary route formats, modes, and installation. Consumers test
 their named policies, argument values, and actual frontend behavior separately.
-
-## Migrating to 0.3.0
-
-`NavigationDestination` now defines both `route` and `defaultArgs`; the separate
-`NavigationRoute` interface is removed. Pass destination definitions directly to
-`Navigator(destinations = ...)`. Consumer enums replace separate route enums and
-destination subclasses. Payloads implement `NavArg`, defaulting to `EmptyNavArg`.
-
-The back stack now stores `NavigationEntry` values. Read `state.destination` and
-`state.args`, or `state.entry`; update code that previously treated stack entries
-as destinations directly. Payloads precede mode/transition parameters, so prefer
-named `mode = ...` and `transition = ...` when omitting the default arguments.
-
-## Migrating to 0.4.0
-
-This release changes publication from a single JVM artifact to KMP root and JVM
-publications. Keep the root dependency `com.minutesock:kotlin-nav:0.4.0`, allow
-`kotlin-nav-jvm` through repository filters, and publish both artifacts using
-`publishToMavenLocal`. Public navigation behavior is unchanged. Argument checks
-now use portable `KClass` equality rather than JVM `javaClass` access.
