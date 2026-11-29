@@ -1,4 +1,4 @@
-package com.minutesock.nav
+package com.minutesock.navkt
 
 /** Shared navigation mechanics; composed by a consumer-defined navigator facade. */
 open class Navigator<D : NavigationDestination>(

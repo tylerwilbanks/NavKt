@@ -1,4 +1,4 @@
-package com.minutesock.nav
+package com.minutesock.navkt
 
 /** Install once on the owning lifecycle thread, before consumers access the navigator. */
 class NavigatorHost<N : Any> : NavigatorProvider<N> {

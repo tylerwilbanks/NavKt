@@ -1,4 +1,11 @@
-# KotlinNav
+# NavKt
+
+Renamed from KotlinNav. Version 0.5.0 replaces `com.minutesock:kotlin-nav:0.4.0`
+with `com.minutesock:navkt:0.5.0`; change imports from `com.minutesock.nav` to
+`com.minutesock.navkt`. Navigation behavior is unchanged. Old Maven artifacts
+are retained and no compatibility aliases are provided. The local checkout was
+renamed; its existing Git remote is retained until the hosted repository is
+renamed separately. No remote repository changes or pushes are performed locally.
 
 Engine-independent Kotlin Multiplatform navigation shared by personal client
 projects. **JVM is the only configured target for now.** Shared logic and tests
@@ -11,15 +18,15 @@ Requires JDK 17; builds with Kotlin 2.4.21 and Gradle 9.1.0. No Godot dependenci
 ./gradlew check publishToMavenLocal
 ```
 
-This publishes `com.minutesock:kotlin-nav:0.4.0` and its sources to Maven Local
+This publishes `com.minutesock:navkt:0.5.0` and its sources to Maven Local
 (normally `~/.m2/repository`). Publication runs checks before installing artifacts.
 In the consumer's repository configuration, add:
 
 ```kotlin
 mavenLocal {
     content {
-        includeModule("com.minutesock", "kotlin-nav")
-        includeModule("com.minutesock", "kotlin-nav-jvm")
+        includeModule("com.minutesock", "navkt")
+        includeModule("com.minutesock", "navkt-jvm")
     }
 }
 mavenCentral()
@@ -28,7 +35,7 @@ mavenCentral()
 A consumer navigation module uses `java-library` and exports the artifact:
 
 ```kotlin
-dependencies { api("com.minutesock:kotlin-nav:0.4.0") }
+dependencies { api("com.minutesock:navkt:0.5.0") }
 ```
 
 The same root coordinate works in a regular Kotlin/JVM project such as
@@ -36,13 +43,13 @@ GodotJvmTemplate: Gradle selects the JVM variant automatically. The Godot projec
 stays JVM-only and does not apply the Multiplatform plugin. A Multiplatform
 consumer can use the same coordinate in `commonMain.dependencies`. Only JVM
 consumers can build against the currently published target set; add other targets
-to KotlinNav before consuming it for those platforms.
+to NavKt before consuming it for those platforms.
 
-KMP publishes a root metadata artifact (`kotlin-nav`) and the JVM artifact
-(`kotlin-nav-jvm`), both with sources. `publishToMavenLocal` publishes all of them;
+KMP publishes a root metadata artifact (`navkt`) and the JVM artifact
+(`navkt-jvm`), both with sources. `publishToMavenLocal` publishes all of them;
 publishing only the root leaves the JVM dependency unavailable. Repository filters
 must allow both artifacts, as shown above. Maven-only JVM consumers without
-Gradle variant selection can depend explicitly on `kotlin-nav-jvm`.
+Gradle variant selection can depend explicitly on `navkt-jvm`.
 
 ## Source sets and validation
 
@@ -73,7 +80,7 @@ with an enum. The library imposes no URI scheme, file extension, or resource
 naming convention. Routes must be nonblank and registered before use.
 
 ```kotlin
-import com.minutesock.nav.*
+import com.minutesock.navkt.*
 
 data class DetailArgs(val itemId: Int = 0) : NavArg
 
@@ -122,7 +129,7 @@ Back restores stored arguments. The library does not retain rendered views or
 controller state. Transition configuration still uses destination route strings.
 
 Consumers map destinations to their frontend rendering operations. Frontend
-resource lookup and instantiation remain outside KotlinNav.
+resource lookup and instantiation remain outside NavKt.
 
 ## Hosting
 

@@ -1,4 +1,4 @@
-package com.minutesock.nav
+package com.minutesock.navkt
 
 /** Immutable payload values supplied by a consumer. */
 interface NavArg

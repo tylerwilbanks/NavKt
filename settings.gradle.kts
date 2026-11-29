@@ -1,1 +1,1 @@
-rootProject.name = "KotlinNav"
+rootProject.name = "NavKt"

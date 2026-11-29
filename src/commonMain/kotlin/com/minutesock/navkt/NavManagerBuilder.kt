@@ -1,4 +1,4 @@
-package com.minutesock.nav
+package com.minutesock.navkt
 
 /** Defines a complete navigation graph before exposing its manager. */
 class NavManagerBuilder<D : NavigationDestination> internal constructor() {

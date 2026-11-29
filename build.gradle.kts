@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.minutesock"
-version = "0.4.0"
+version = "0.5.0"
 
 repositories { mavenCentral() }
 
@@ -32,11 +32,11 @@ kotlin {
 publishing {
     publications.withType<MavenPublication>().configureEach {
         artifactId = when (name) {
-            "kotlinMultiplatform" -> "kotlin-nav"
-            else -> "kotlin-nav-${name.lowercase()}"
+            "kotlinMultiplatform" -> "navkt"
+            else -> "navkt-${name.lowercase()}"
         }
         pom {
-            name.set("KotlinNav")
+            name.set("NavKt")
             description.set("Engine-independent Kotlin Multiplatform navigation with typed arguments and back-stack state")
         }
     }

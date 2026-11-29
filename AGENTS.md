@@ -1,8 +1,8 @@
-# KotlinNav project rules
+# NavKt project rules
 
 - This is an engine-independent Kotlin Multiplatform library (JVM target initially). Do not add Godot dependencies,
   app/feature dependencies, or consumer-specific routes, arguments, and policy.
-- Publish `com.minutesock:kotlin-nav` with Maven Publish; export dependencies used
+- Publish `com.minutesock:navkt` with Maven Publish; export dependencies used
   in public signatures. Keep stack machinery internal and the consumer API small.
 - Add behavioral tests for navigation, arbitrary route formats, immutable argument entries, validation, and host lifecycle.
 - Keep portable logic in `commonMain`, shared tests in `commonTest`, and Java/JVM

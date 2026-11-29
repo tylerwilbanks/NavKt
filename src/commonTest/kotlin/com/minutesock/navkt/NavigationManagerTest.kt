@@ -1,4 +1,4 @@
-package com.minutesock.nav
+package com.minutesock.navkt
 
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
